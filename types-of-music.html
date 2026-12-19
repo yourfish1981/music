@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>近 30 年全球流行音樂類型總覽（1996–2026）v4</title>
+  <style>
+    :root {
+      --bg: #0e1015;
+      --panel: #151923;
+      --panel-2: #1c2230;
+      --text: #eef2f8;
+      --muted: #9aa5ba;
+      --border: #2b3346;
+      --warn: #f5c26b;
+      --c: #6ea8fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* 左側目錄側欄：改用單純垂直捲動，不做收合與裁切 */
+    aside {
+      width: 320px;
+      min-width: 280px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      padding-bottom: 28px;
+    }
+    .aside-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .aside-header h1 { margin: 0 0 6px; font-size: 16px; line-height: 1.35; }
+    .aside-header p { margin: 0; font-size: 12px; color: var(--muted); }
+    .search-box {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box input:focus { border-color: #6ea8fe; }
+
+    .nav-tree {
+      padding: 12px 12px 24px;
+    }
+    .cat-block {
+      margin-bottom: 18px;
+    }
+    .cat-title-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--panel-2);
+      border: 0;
+      border-left: 4px solid var(--cat-c, #6ea8fe);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .cat-title-btn:hover { background: #252c3e; }
+    .cat-title-btn.active {
+      background: color-mix(in srgb, var(--cat-c, #6ea8fe) 22%, var(--panel-2));
+    }
+    .sub-link-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+      padding: 6px 10px 6px 16px;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+    .sub-link-btn:hover {
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+    }
+    .sub-link-btn.active {
+      background: color-mix(in srgb, var(--cat-c, #6ea8fe) 18%, transparent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* 右側主內容 */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      padding: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    /* 主分類獨立標示區塊 */
+    .cat-banner {
+      border: 1px solid color-mix(in srgb, var(--c, #6ea8fe) 45%, var(--border));
+      border-left: 6px solid var(--c, #6ea8fe);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c, #6ea8fe) 14%, var(--panel-2)), var(--panel-2));
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .cat-banner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .cat-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--c, #6ea8fe) 22%, transparent);
+      color: var(--c, #6ea8fe);
+    }
+    .cat-banner h2 { margin: 0 0 8px; font-size: 20px; color: #fff; }
+    .cat-overview { margin: 0; font-size: 13.5px; line-height: 1.75; color: #dce3f0; }
+
+    /* 子分類區塊（位於主分類說明下方） */
+    .sub-section-header {
+      border-top: 1px dashed var(--border);
+      padding-top: 16px;
+      margin-bottom: 16px;
+    }
+    .sub-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--c, #6ea8fe);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .detail-title { margin: 0 0 10px; font-size: 22px; color: #fff; }
+    .sub-summary { font-size: 14.5px; line-height: 1.78; color: #d3dbe9; margin: 0; }
+
+    /* 主分類總覽模式下的子分類卡片牆 */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .sub-card {
+      text-align: left;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sub-card:hover { border-color: var(--c, #6ea8fe); }
+    .sub-card strong { font-size: 14px; color: #fff; }
+    .sub-card span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    .section-label { font-size: 13px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+    .song-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .song-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .song-item:hover { border-color: var(--border); }
+    .song-item.playing {
+      border-color: var(--c, #6ea8fe);
+      background: color-mix(in srgb, var(--c, #6ea8fe) 10%, var(--panel-2));
+    }
+    .song-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .song-meta { font-size: 13.5px; font-weight: 600; }
+    .song-tag { font-size: 11px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+    .song-note { font-size: 12.5px; color: #c4cde0; line-height: 1.55; margin: 0; }
+    .song-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn {
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--c, #6ea8fe); color: var(--c, #6ea8fe); }
+
+    .player-panel { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .player-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #090b0f;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .player-box iframe { width: 100%; height: 100%; border: 0; }
+    .now-playing { font-size: 15px; font-weight: 700; margin: 0; }
+    .player-review {
+      background: var(--panel-2);
+      border-left: 3px solid var(--c, #6ea8fe);
+      border-radius: 8px;
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #dbe3f2;
+    }
+    .player-note { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin: 0; }
+    .warn-text { color: var(--warn); }
+
+    @media (max-width: 980px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; max-height: 50vh; }
+      main { grid-template-columns: 1fr; }
+      .player-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="aside-header">
+      <h1>1996–2026 流行曲風總覽 v4</h1>
+      <p>7 大類 · 35 子曲風 · 完整展開不壓縮</p>
+    </div>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="搜尋主分類、子曲風、歌手或短評..." />
+    </div>
+    <nav id="navTree" class="nav-tree"></nav>
+  </aside>
+
+  <main>
+    <section id="detailCard" class="card">
+      <div id="catBanner" class="cat-banner">
+        <div class="cat-banner-top">
+          <span id="catPill" class="cat-pill">主分類 · 1</span>
+          <button id="backOverviewBtn" class="btn" type="button">看此大類總覽</button>
+        </div>
+        <h2 id="catBannerTitle">1. Pop（主流流行）</h2>
+        <p id="catOverview" class="cat-overview"></p>
+      </div>
+
+      <div id="overviewSection" style="display:none;">
+        <div class="section-label">此主分類旗下子曲風（點選進入摘要與曲目）</div>
+        <div id="subGrid" class="sub-grid"></div>
+      </div>
+
+      <div id="subSection">
+        <div class="sub-section-header">
+          <div id="subKicker" class="sub-kicker">子分類 · 1-1</div>
+          <h2 id="detailTitle" class="detail-title">1-1. Teen Pop</h2>
+          <p id="subSummary" class="sub-summary"></p>
+        </div>
+        <div class="section-label">代表曲目與短評（點擊列可切換右側 YT 嵌入播放）</div>
+        <ul id="songList" class="song-list"></ul>
+      </div>
+    </section>
+
+    <section class="card player-panel">
+      <div class="section-label">YouTube 嵌入播放器</div>
+      <div class="player-box">
+        <iframe id="ytFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p id="nowPlaying" class="now-playing">尚未選擇曲目</p>
+      <div id="playerReview" class="player-review">點選左側任一曲目查看短評。</div>
+      <p id="playerNote" class="player-note">
+        若部分經典曲目因版權限制無法在網頁內播放，可點選「外部開啟」。
+      </p>
+      <div id="playerLinks" class="song-actions"></div>
+    </section>
+  </main>
+
+  <script>
+    const DATA = [
+      {
+        id: "1",
+        color: "#6ea8fe",
+        name: "1. Pop（主流流行）",
+        overview: "主流流行樂在近 30 年經歷了從「實體唱片工業」到「串流演算法」的徹底重塑。它本質上不是單一樂理風格，而是一種以「最大公約數」為目標的商業美學——極度重視人聲辨識度、副歌記憶點（Hook）與視覺包裝。1990 年代末至 2000 年代，Pop 仰賴 MTV、電視劇與 KTV 傳唱建立霸權，講究宏大旋律與高音宣洩；2010 年代後，數位下載與社群短影音迫使前奏縮短、結構扁平化，編曲從華麗堆疊轉向極簡與氛圍營造，並大量吸收嘻哈、電子與獨立音樂的養分，演變為高度混血的當代流行形態。",
+        subs: [
+          {
+            code: "1-1",
+            title: "1-1. Teen Pop（青少年偶像流行，1990 年代末）",
+            summary: "由歐美與瑞典製作團隊主導的工業化流行模板，強調高辨識度的洗腦副歌、整齊劃一的群舞與青春偶像人設。編曲結合輕快舞曲節拍與合成器音色，目標精準鎖定青少年消費力。華語市場則融合日系偶像文化，催生出千禧年前後最具商業價值的男女團體與少男少女殺手。",
+            songs: [
+              { label: "S.H.E〈戀人未滿〉（2001）", vid: "jL6D7rqk4SQ", type: "官方 MV", note: "翻唱 Brown Eyes 卻以中文咬字與青春合聲重塑辨識度，奠定女團敘事起點。" },
+              { label: "蔡依林〈我知道你很難過〉（1999）", vid: "O0mewoeDlNI", type: "影音參考", note: "典型千禧年前後抒情出道曲，主副歌反差明確，展現早期唱腔輪廓。" },
+              { label: "蕭亞軒〈最熟悉的陌生人〉（1999）", vid: "C5mI0TqrJ-4", type: "官方 MV", note: "陳偉製作的中低音 R&B 流行模板，在女高音主導的年代拉出冷靜層次。" },
+              { label: "王心凌〈愛你〉（2004）", vid: "NAODcPQcy9U", type: "官方 MV", note: "韓系舞曲基底搭配甜美聲線與校園 MV 視覺，成為華語甜心流行代表作。" },
+              { label: "5566〈我難過〉（2002）", vid: "2l4X4lGP_Zk", type: "MV 參考", note: "偶像劇片尾曲與芭樂旋律高度綁定，靠戲劇曝光完成跨世代傳唱。" },
+              { label: "Britney Spears〈...Baby One More Time〉（1998，西洋）", vid: "C-u5WLJ9Yk4", type: "Official Video", note: "Max Martin 製作的瑞典流行工業里程碑，校服 MV 與斷句 Hook 定義時代。" },
+              { label: "Backstreet Boys〈I Want It That Way〉（1999，西洋）", vid: "4fndeDfaWCg", type: "Official HD Video", note: "多聲部和聲與留白副歌並重，把男孩團體抒情歌推向全球最大公約數。" }
+            ]
+          },
+          {
+            code: "1-2",
+            title: "1-2. Pop Ballad（流行抒情大歌，2000 年代為主軸）",
+            summary: "以鋼琴、弦樂與漸進式鼓組鋪陳情緒張力，結構遵循「低吟主歌、鋪陳導歌、高音宣洩副歌」的經典公式。這類曲風在華語市場與 KTV 文化、偶像劇主題曲深度綁定，成為唱片公司最穩健的商業基本盤，極度考驗歌手的音域寬度與情感共鳴力。",
+            songs: [
+              { label: "張惠妹〈聽海〉（1997）", vid: "mLk61pfiHQ0", type: "官方 MV", note: "林秋離詞、涂惠源曲的經典慢板，以克制主歌襯托副歌爆發力。" },
+              { label: "梁靜茹〈勇氣〉（2000）", vid: "nDchQNPuA0k", type: "官方 MV", note: "光良作曲與溫潤中音建立陪伴感，是華語情歌在 KTV 時代的長尾指標。" },
+              { label: "孫燕姿〈天黑黑〉（2000）", vid: "zi8z6RPYGV0", type: "官方 MV", note: "民謠童謠動機融入流行編曲，以敘事口吻打破傳統苦情歌腔調。" },
+              { label: "周杰倫〈安靜〉（2001）", vid: "1hI-7vj2FhE", type: "Official MV", note: "鋼琴與弦樂層層加壓，把 R&B 節奏感收斂進戲劇化華語抒情架構。" },
+              { label: "陳奕迅〈K歌之王〉（2000）", vid: "Iw3WgP8A18I", type: "Official MV", note: "林夕以「排行榜」隱喻情歌工業，讓 KTV 抒情歌具備自我指涉的後設層次。" },
+              { label: "Céline Dion〈My Heart Will Go On〉（1997，西洋）", vid: "9bFHsd3o1w0", type: "Official Video", note: "電影配樂動機轉化為流行大歌，風笛前奏與漸強編曲高度定型。" },
+              { label: "Adele〈Someone Like You〉（2011，西洋）", vid: "hLQl3WQQoQ0", type: "Official MV", note: "幾乎僅靠鋼琴與人聲支撐，逆轉 2010 年代初電音舞曲掛帥的榜單審美。" }
+            ]
+          },
+          {
+            code: "1-3",
+            title: "1-3. Electropop / Dance-Pop（流行舞曲，2000 年代末–2010 年代初）",
+            summary: "隨著電子製作軟體普及與夜店文化主流化，合成器音色與四四拍重拍正式接管流行榜單。相較於純粹的 DJ 電音，此類型依然保留工整的流行副歌與歌手明星魅力，並透過高預算 MV 與高難度編舞強化視覺衝擊，是數位單曲下載時代最具爆發力的曲風。",
+            songs: [
+              { label: "蔡依林〈舞孃〉（2006）", vid: "0EN3MnGEBXk", type: "官方 MV", note: "融合中東音階與舞曲節拍，彩帶與舞蹈設計讓華語唱跳邁入視覺製作導向。" },
+              { label: "蔡依林〈大藝術家〉（2012）", vid: "bWx-vtCSg0w", type: "官方 MV", note: "歐陸舞曲編排搭配高密度節奏切分，確立她 2010 年代後期的實驗舞曲路線。" },
+              { label: "蕭亞軒〈表白〉（2006）", vid: "YNG7nnMe3FM", type: "MV 參考", note: "倪子岡操刀的俐落電子律動，在都會時尚與舞池節奏間取得平衡。" },
+              { label: "羅志祥〈精舞門〉（2006）", vid: "3WAgjt-cDQg", type: "官方 MV", note: "翻玩舞曲基底並強化街舞符號，是 2000 年代中後期男歌手唱跳代表。" },
+              { label: "謝金燕〈姐姐〉（2013）", vid: "mTSuiGubCHE", type: "官方 MV", note: "電音節拍結合台語口語與「跳針」梗，成功把廟會／跨年能量轉譯為流行單曲。" },
+              { label: "Lady Gaga〈Bad Romance〉（2009，西洋）", vid: "fiRjp6y6QvI", type: "Topic 純音檔", note: "RedOne 合成器與歌劇式 Hook 交織，把 Dance-Pop 推向暗黑劇場美學。" },
+              { label: "Perfume〈Polyrhythm〉（2007，日本）", vid: "KbiSxunJatM", type: "官方 MV", note: "中田康貴以精準電子節拍與 Vocoder 處理，讓日本電音偶像具備技術辨識度。" }
+            ]
+          },
+          {
+            code: "1-4",
+            title: "1-4. Bedroom Pop / Alt-Pop（臥室流行 / 另類流行，2010 年代末–2020 年代初）",
+            summary: "拜居家錄音設備廉價化與串流耳機聆聽習慣所賜，新世代創作者拋棄了宏大高音與華麗編曲，改以貼耳的氣音呢喃、極簡合成器與 Lo-Fi 質感構築私密空間。這類歌曲不追求派對狂歡，而是精準捕捉 Z 世代的疏離感、焦慮與日常微觀情緒。",
+            songs: [
+              { label: "鶴 The Crane〈拉麵公子〉（2022）", vid: "MiHgRPJEmbw", type: "官方 MV", note: "以日常意象包裝慵懶律動，展現台灣新生代在臥室流行與 R&B 之間的彈性。" },
+              { label: "壞特 ?te〈睡不著〉（2019）", vid: "vYn5imzO1PE", type: "官方歌詞版", note: "Lo-Fi 鼓點與低沉氣聲營造深夜陪伴感，是獨立單曲靠串流破圈的案例。" },
+              { label: "持修〈根本不是我對手〉（2019）", vid: "NeNq5RFYubc", type: "官方 MV", note: "合成器音牆與少年中二宣言對比，在獨立流行中保有戲劇張力。" },
+              { label: "林家謙〈一人之境〉（2020，粵語）", vid: "qWhavDVsMRc", type: "官方 MV", note: "編曲留白與粵語獨白感突出，把孤獨情緒處理得克制而不煽情。" },
+              { label: "9m88〈Sleepwalking〉（2019）", vid: "QysauBKY8dw", type: "Topic 純音檔", note: "跨國製作下的鬆弛節拍，延續她將爵士語感融入當代流行的路線。" },
+              { label: "Billie Eilish〈bad guy〉（2019，西洋）", vid: "DyDfgMOUjCI", type: "官方 MV", note: "極簡低音與耳語式唱腔顛覆傳統副歌邏輯，成為串流時代 Alt-Pop 範本。" },
+              { label: "Lorde〈Royals〉（2013，西洋）", vid: "nlcIKh6sBtc", type: "官方 MV", note: "拍手節奏與反炫富歌詞在 2013 年顯得格外冷冽，改寫主流女聲敘事。" }
+            ]
+          },
+          {
+            code: "1-5",
+            title: "1-5. Hyperpop / Y2K Pop（超流行 / 千禧復古流行，2020 年代）",
+            summary: "誕生於網路迷因與短影音時代的雙重變體：Hyperpop 刻意將電子音色、Auto-Tune 調音與節奏推向極端失真與碎片化，對商業流行進行戲謔解構；Y2K Pop 則透過 20 年懷舊週期，重新包裝千禧年前後的青春舞曲與低解析度美學。華語主流目前仍以 Y2K 復古為大宗。",
+            songs: [
+              { label: "蔡依林〈玫瑰少年〉（2018）", vid: "DdCJRnPFZEc", type: "官方 Live", note: "Tropical / Pop 結構承載性別平權敘事，讓舞曲具備公共議題重量。" },
+              { label: "王心凌〈Bite Back〉（2023）", vid: "IMG7KrKZ-LM", type: "Topic 純音檔", note: "以現代電子節拍回望出道二十年形象，屬於成熟偶像的自我更新嘗試。" },
+              { label: "竇靖童〈Monday〉（2023）", vid: "vos32LuLjZs", type: "官方 MV", note: "輕盈拼貼與隨性唱腔帶有實驗氣息，在華語流行中維持獨立距離。" },
+              { label: "Charli XCX〈360〉（2024，西洋）", vid: "O_HoOpJ60C0", type: "官方歌詞版", note: "PC Music 美學主流化的代表作，高密度合成器與俱樂部態度主導 2024 流行風向。" },
+              { label: "PinkPantheress〈Boy's a liar Pt. 2〉（2023，西洋）", vid: "oftolPu9qp4", type: "官方 MV", note: "壓縮時長與碎拍取樣精準對齊短影音節奏，展現英倫車庫與流行合流。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "2",
+        color: "#f4976c",
+        name: "2. Hip-Hop / Rap（嘻哈 / 饒舌）",
+        overview: "嘻哈是近 30 年全球流行樂壇最具統治力的文化與商業霸權。它從 1990 年代末美國東西岸的街頭次文化出發，在 2000 年代正式超越搖滾成為主流市場最大宗，並於 2010 年代中期透過 Trap 與串流平台徹底改寫全球音樂的節奏語法。嘻哈的核心競爭力在於極低的製作門檻、高度彈性的取樣與編曲架構，以及直接反映社會現實與個人態度的語言爆發力。在華語圈，嘻哈歷經早期模仿、地下深耕，直到 2017 年後透過選秀節目與本土化敘事，才真正打破語言聲調的限制，成為年輕世代的主流聽覺語言。",
+        subs: [
+          {
+            code: "2-1",
+            title: "2-1. Boom Bap / East Coast Hip-Hop（經典東岸嘻哈，1990 年代中後）",
+            summary: "源自美國紐約東岸的黃金年代美學，名稱來自大鼓（Boom）與小鼓（Bap）紮實俐落的撞擊聲。編曲核心是取樣爵士、靈魂樂黑膠片段，搭配顆粒感明顯的鼓組，極度考驗饒舌歌手的押韻技巧、Flow 變化與敘事深度，是華語文字派饒舌的重要啟蒙。",
+            songs: [
+              { label: "蛋堡 Soft Lipa〈史詩〉（2013）", vid: "Q9uTyjJQ0VU", type: "官方 MV", note: "取樣伍佰〈白鴿〉並以長篇敘事推進，是華語文字派饒舌的標竿。" },
+              { label: "蛋堡 Soft Lipa〈關於小熊〉（2009）", vid: "7gCtkT1A1tA", type: "官方 MV", note: "爵士取樣與冷靜口吻講述情感消逝，確立 Jazzhop 與敘事饒舌定位。" },
+              { label: "宋岳庭〈Life's a Struggle〉（2003）", vid: "CkiZic_xlVc", type: "Topic 純音檔", note: "粗糙錄音條件下的高密度自白，後設影響力遠超原始發行規模。" },
+              { label: "L.A. Boyz〈跳〉（1992）", vid: "sbfQ2Pbf2hE", type: "官方 MV", note: "美式街舞與中英台語混搭的早期原型，具歷史開創意義大於純編曲精細度。" },
+              { label: "國蛋 GorDoN〈偷走〉（2013）", vid: "rcDIe3l9MYA", type: "Topic 演出音檔", note: "顏社體系下低調沉穩的 Flow 示範，現場改編更凸顯律動耐聽度。" },
+              { label: "Nas〈If I Ruled the World〉（1996，西洋）", vid: "mlp-IIG9ApU", type: "官方 HD MV", note: "靈魂樂取樣與 Lauryn Hill 副歌對位，90 年代東岸敘事黃金標準。" },
+              { label: "Nujabes feat. Shing02〈Luv(sic) pt3〉（2005，日本）", vid: "Fwv2gnCFDOc", type: "官方音檔", note: "溫潤鋼琴取樣與詩意日文饒舌結合，形塑東亞 Lo-Fi 嘻哈審美。" }
+            ]
+          },
+          {
+            code: "2-2",
+            title: "2-2. Bling Era / Pop-Rap（派對流行饒舌，2000 年代）",
+            summary: "嘻哈全面商業化的轉折期。創作者將沉重的街頭批判轉化為夜店派對、金錢享樂與幽默自嘲，並在編曲中加入極具記憶點的旋律副歌或女聲合唱，大幅降低大眾聆聽門檻。華語樂壇也在此時出現將饒舌融入流行舞曲與台客文化的破圈神曲。",
+            songs: [
+              { label: "MC HotDog 熱狗〈差不多先生〉（2008）", vid: "vejonQxFxKU", type: "MV 參考", note: "以重複詞彙拆解都市麻木，用饒舌批判取代傳統抒情抱怨。" },
+              { label: "張震嶽 & MC HotDog〈我愛台妹〉（2006）", vid: "jCvrJarg8wc", type: "MV 參考", note: "搖滾與嘻哈跨界結合本土次文化，是華語派對饒舌破圈關鍵。" },
+              { label: "潘瑋柏〈壁虎漫步〉（2002）", vid: "E7fCgKvMYAQ", type: "Topic 純音檔", note: "方文山詞與韓系舞曲節拍嫁接，把饒舌元素納入偶像流行工業。" },
+              { label: "麻吉 MACHI〈麻吉〉（2003）", vid: "mCtF2pQSZuQ", type: "官方 MV", note: "美式西岸態度與台語街頭感結合，強化華語嘻哈的幫派與兄弟語境。" },
+              { label: "大嘴巴〈結果咧〉（2007）", vid: "yaeIZQrnYpQ", type: "Official Video", note: "男女雙主唱與電音節奏切分，展現 2000 年代末華語 Pop-Rap 團隊特色。" },
+              { label: "Eminem〈Lose Yourself〉（2002，西洋）", vid: "xFYQQPAOz7Y", type: "官方 MV", note: "鋼琴動機與敘事弧線緊扣電影情境，兼具競技技巧與大眾動員力。" },
+              { label: "50 Cent〈In da Club〉（2003，西洋）", vid: "5qm8PH4xAss", type: "官方 MV", note: "Dr. Dre 製作的冷硬律動與俱樂部 Hook，定義 2000 年代初主流商業饒舌。" }
+            ]
+          },
+          {
+            code: "2-3",
+            title: "2-3. Trap（陷阱音樂，2010 年代中後期）",
+            summary: "起源於美國南方亞特蘭大，以標誌性的 Roland TR-808 沉重延音低音、急促如機關槍的碎拍 Hi-hat（腳踏鈸）與陰暗合成器氛圍著稱。Trap 的節奏結構極度適合串流與夜店音響播放，迅速成為近十年全球流行樂的通用基底，並直接引爆華語嘻哈的商業大爆發。",
+            songs: [
+              { label: "頑童MJ116〈幹大事〉（2017）", vid: "COS0pHrCi0k", type: "官方 MV", note: "厚重低音與團體默契撐起派對氣場，加速台灣嘻哈走向主流商演。" },
+              { label: "Higher Brothers〈Made in China〉（2017）", vid: "zNdGtRlpZas", type: "合作曲 MV", note: "88rising 脈絡下的跨文化 Trap 輸出，以鮮明地域符號切入國際市場。" },
+              { label: "熊仔〈買榜〉（2017）", vid: "W-H6v6b1hu4", type: "官方 MV", note: "以雙關與產業諷刺解構榜單文化，展現華語 Trap 的文字技術含量。" },
+              { label: "玖壹壹〈癡情男子漢〉（2015）", vid: "UdnSKw0wI8I", type: "官方 MV", note: "台語歌腔套用現代節奏框架，證明本土草根敘事能跨足串流榜單。" },
+              { label: "黃明志〈飄向北方〉（2017）", vid: "qIF8xvSA0Gw", type: "官方 MV", note: "Trap 節拍承載離鄉勞動議題，合唱段落放大了跨地域共鳴。" },
+              { label: "Travis Scott〈SICKO MODE〉（2018，西洋）", vid: "d-JBBNg8YKs", type: "官方音檔", note: "多段 Beat 切換與迷幻氛圍製作，重塑當代專輯單曲的結構想像。" },
+              { label: "Migos〈Bad and Boujee〉（2016，西洋）", vid: "mQp5bkQrtWE", type: "Topic 純音檔", note: "三連音 Flow 與 808 鼓組引爆全球跟風，是南方 Trap 登頂的里程碑。" }
+            ]
+          },
+          {
+            code: "2-4",
+            title: "2-4. Melodic Rap / Emo Rap（旋律饒舌 / 情緒饒舌，2010 年代末–2020 年代初）",
+            summary: "徹底模糊了「唱歌」與「饒舌」的界線。創作者將 Auto-Tune 作為情緒渲染樂器，在 Trap 節拍上唱出高度旋律化的樂句，歌詞則拋棄傳統嘻哈的陽剛炫耀，轉向赤裸的憂鬱、失戀與自我懷疑。這種「抒情化饒舌」極度契合華語聽眾的胃口，誕生出多首串流破億神曲。",
+            songs: [
+              { label: "高爾宣 OSN〈Without You〉（2019）", vid: "HQDDlgGy2hg", type: "官方 MV", note: "旋律化副歌與校園失戀敘事精準命中串流受眾，帶動華語情歌饒舌潮。" },
+              { label: "ØZI〈B.O.〉（2018）", vid: "O3LeP3yJnac", type: "音檔參考", note: "融合 R&B 律動與現代製作質感，替台灣新世代男聲建立國際化視覺語彙。" },
+              { label: "Marz23〈我不是饒舌歌手〉（2019）", vid: "lR6zkQln6Ew", type: "官方 MV", note: "把龐克情緒塞進 Trap 節拍，呈現跨樂團背景的自我辯證。" },
+              { label: "瘦子 E.SO〈Change〉（2020）", vid: "HTRQ0n4yjfs", type: "官方 MV", note: "收斂攻擊性、轉向都會爵士與自省語氣，完成個人音樂識別度轉型。" },
+              { label: "派偉俊〈忘記你〉（2022）", vid: "X_B9nxhaMUQ", type: "官方歌詞視覺", note: "洗腦 Loop 與跨地合作貼合失戀循環感，編曲偏向輕量流行化。" },
+              { label: "Post Malone〈rockstar〉（2017，西洋）", vid: "UceaB4D0jpo", type: "官方 MV", note: "吉他音色與 Trap 鼓點混搭，模糊搖滾態度與串流饒舌的界線。" },
+              { label: "Juice WRLD〈Lucid Dreams〉（2018，西洋）", vid: "mzB1VGEGcSU", type: "官方 MV", note: "取樣吉他旋律與高情緒張力唱腔，奠定 SoundCloud 世代 Emo Rap 典範。" }
+            ]
+          },
+          {
+            code: "2-5",
+            title: "2-5. Drill / Rage Rap（鑽頭饒舌 / 狂躁饒舌，2020 年代）",
+            summary: "代表當代嘻哈走向極端侵略性與實驗性的兩條分支：Drill 源自芝加哥與倫敦，以標誌性的滑音 808 低音與陰森急促的切分鼓點營造街頭壓迫感；Rage Rap 則結合高度失真的電子合成器音牆與龐克式嘶吼。華語圈目前多由新生代與地下饒舌歌手進行本土化實驗。",
+            songs: [
+              { label: "熊仔〈88BARS〉（2021）", vid: "osy7CYPSSl0", type: "現場參考", note: "高密度押韻與節奏變換展示純 MC 功力，在當代華語圈屬技術取向代表。" },
+              { label: "Gummy B〈敦化南路〉（2022）", vid: "f5FN4-HN_JQ", type: "官方 MV", note: "台北地景與世代焦慮交織，以冷靜敘事接住新世代聽眾。" },
+              { label: "Asiaboy 禁藥王 & Lizi 栗子〈PIMP〉（2020）", vid: "wljRX_q9PQA", type: "官方音檔影音", note: "直白挑釁與重低音取向，代表台灣地下與次文化饒舌的極端光譜。" },
+              { label: "Pop Smoke〈Dior〉（2019，西洋）", vid: "goYgHnsQdtY", type: "官方音檔", note: "布魯克林 Drill 的低沉嗓音與滑音 808 範本，影響深遠。" },
+              { label: "Playboi Carti〈Sky〉（2020，西洋）", vid: "GYE9H4SMq5E", type: "官方音檔", note: "失真合成器與反拍人聲切片，是 Rage Rap 走向實驗與現場暴動的核心曲目。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "3",
+        color: "#b794f4",
+        name: "3. R&B / Soul（節奏藍調 / 靈魂樂）",
+        overview: "節奏藍調與靈魂樂在近 30 年扮演著「流行樂律動心臟」的關鍵角色。它以黑人音樂的爵士和聲、反拍切分（Groove）與細膩人聲轉音為核心，既能獨立成派，也能無縫嫁接流行與嘻哈。1990 年代末，當代 R&B 以華麗唱功稱霸歐美與華語樂壇（更直接促成陶喆、周杰倫改寫華語流行語法）；2010 年代後，R&B 經歷「去炫技化」轉型，從溫暖宏亮轉向暗黑迷離的另類路線，進而與 Trap 節拍及 Lo-Fi 氛圍結合，成為現代都市夜間聆聽與串流歌單最受歡迎的曲風之一。",
+        subs: [
+          {
+            code: "3-1",
+            title: "3-1. Contemporary R&B（當代節奏藍調，1990 年代末–2000 年代初）",
+            summary: "結合電子鼓機、合成器與繁複的福音式人聲轉音，強調律動感與極致唱功。這股浪潮在 1990 年代末由海歸製作人引進華語樂壇，打破了傳統華語情歌「一字一音」的方正結構，將中文咬字與美式切分節奏融合，徹底開啟了千禧年的華語音樂革命。",
+            songs: [
+              { label: "陶喆〈飛機場的10:30〉（1997）", vid: "GurozK-HRTw", type: "官方 MV", note: "把美式 R&B 轉音與華語製作水準拉齊，具開創時代的分水嶺意義。" },
+              { label: "陶喆〈普通朋友〉（1999）", vid: "3L3Me4JXVqE", type: "官方 MV", note: "和聲編排與律動感細膩，至今仍是華語 R&B 編曲教學常客。" },
+              { label: "周杰倫〈可愛女人〉（2000）", vid: "87VUC4J_0Ps", type: "官方 MV", note: "以 R&B 律動包裝清新旋律，開啟早期「周氏曲風」的辨識度。" },
+              { label: "王力宏〈唯一〉（2001）", vid: "P7Qv4AV_StM", type: "官方 MV", note: "抒情與節奏藍調交界處的成熟作品，兼顧唱功與大眾傳唱。" },
+              { label: "順子〈回家〉（1997）", vid: "LnCRFNbhJkw", type: "官方 MV", note: "真假音轉換自然流暢，在 90 年代末華語女聲中展現少見的 Soul 厚度。" },
+              { label: "Usher〈U Remind Me〉（2001，西洋）", vid: "Bxau9B3jOHM", type: "官方 MV", note: "千禧年初主流男聲 R&B 的標準製作，節奏俐落不拖泥帶水。" },
+              { label: "宇多田光〈Automatic〉（1998，日本）", vid: "-9DxpPiE458", type: "官方 MV", note: "以日語重音適應 R&B 切分節奏，改寫 J-Pop 聲線與編曲基準。" }
+            ]
+          },
+          {
+            code: "3-2",
+            title: "3-2. Neo-Soul（新靈魂樂，2000 年代）",
+            summary: "對過度數位化的商業 R&B 所發起的復古反動。強調回歸 70 年代靈魂樂的有機質感，大量採用真實樂器（如電鋼琴、真實鼓組、貝斯）現場錄製，融入爵士七和弦、放克律動與慵懶微醺的切分拍，在華語圈以方大同、陶喆與近年 9m88 的演繹最具代表性。",
+            songs: [
+              { label: "方大同〈Love Song〉（2007）", vid: "Shxik4JT_hE", type: "官方 MV", note: "有機樂器與靈魂樂唱腔高度統一，是華語 Neo-Soul 最穩定的代表。" },
+              { label: "方大同〈三人遊〉（2008）", vid: "TRzwna3cU5M", type: "官方 MV", note: "敘事視角巧妙，吉他與鼓組律動低調卻極具畫面感。" },
+              { label: "陶喆〈找自己〉（1999）", vid: "1xZede32V6c", type: "官方 MV", note: "樂團感與靈魂樂氣息並存，展現他在第二張專輯的製作企圖。" },
+              { label: "順子〈寫一首歌〉（1998）", vid: "iVhzAJuDbac", type: "官方 MV", note: "溫暖和聲與搖擺律動兼具，體現早期華人女聲的靈魂樂掌握度。" },
+              { label: "9m88〈九頭身日奈〉（2017）", vid: "HvCezCymqEo", type: "Topic 純音檔", note: "爵士和聲與復古玩味並置，以鮮明人設打開台灣獨立 R&B 市場。" },
+              { label: "Alicia Keys〈Fallin'〉（2001，西洋）", vid: "Urdlvw0SSEc", type: "官方 MV", note: "鋼琴主導的靈魂樂爆發力，替 2000 年代初女聲創作立下標竿。" },
+              { label: "Erykah Badu〈On & On〉（1997，西洋）", vid: "-CPCs7vVz6s", type: "官方 MV", note: "Neo-Soul 奠基作之一，鬆弛鼓組與哲思歌詞影響深遠。" }
+            ]
+          },
+          {
+            code: "3-3",
+            title: "3-3. PBR&B / Alternative R&B（另類節奏藍調，2010 年代初）",
+            summary: "打破傳統 R&B 陽光浪漫的刻板印象，吸收獨立搖滾、迷幻電子與低溫氛圍美學。歌曲常呈現冷冽、疏離、暗黑的聽覺空間，歌詞探討藥物、孤獨與情感失能，由 Frank Ocean 與早期 The Weeknd 確立典範，也深刻影響了 2010 年代華語都會創作女聲的編曲方向。",
+            songs: [
+              { label: "袁婭維〈不同凡想〉（2014）", vid: "_82K1QADvGQ", type: "單曲參考", note: "唱功底子厚實，嘗試將當代節奏藍調與流行製作結合。" },
+              { label: "孫盛希〈跟你住〉（2014）", vid: "yUeXX09pozU", type: "官方 MV", note: "中低音語氣貼近日常，在都會抒情與另類 R&B 之間找到位置。" },
+              { label: "吳卓源 Julia〈買榜〉（2017）", vid: "W-H6v6b1hu4", type: "合作 MV", note: "以俐落 R&B 聲線切入嘻哈敘事，展現跨圈層適應力。" },
+              { label: "Frank Ocean〈Thinkin Bout You〉（2012，西洋）", vid: "6JHu3b-pbh8", type: "Topic 純音檔", note: "假音與空間感處理極具詩意，重新定義當代男性 R&B 情感深度。" },
+              { label: "The Weeknd〈Wicked Games〉（2011，西洋）", vid: "O1OTWCd40bc", type: "官方 MV", note: "冷冽吉他與暗黑氛圍美學，開啟 2010 年代另類 R&B 浪潮。" }
+            ]
+          },
+          {
+            code: "3-4",
+            title: "3-4. Trap-Soul（陷阱靈魂樂，2010 年代中後期）",
+            summary: "將細膩柔滑的 R&B 唱腔與和聲，直接嫁接在沉重的 Trap 808 低音與細碎 Hi-hat 鼓組上，在「深情抒情」與「街頭重拍」之間取得極佳平衡。這股曲風在華語新生代音樂人中接受度極高，成為連結都會情歌與嘻哈市場的關鍵橋樑。",
+            songs: [
+              { label: "J.Sheon〈別問很可怕〉（2017）", vid: "tRa3fOlnN7k", type: "官方 MV", note: "美式 R&B 唱腔結合華語幽默吐槽，成功建立個人辨識度。" },
+              { label: "J.Sheon〈輸情歌〉（2019）", vid: "OdgyKUXcUIk", type: "官方 MV", note: "以編曲反差調侃華語情歌生態，兼具製作巧思與自嘲精神。" },
+              { label: "吳卓源 Julia〈你是不是有點動心〉（2017）", vid: "MJMfU2Od2T8", type: "官方影音", note: "甜美聲線搭上現代節奏框架，是串流時代都會情歌代表。" },
+              { label: "KIRE〈Sun〉（2022）", vid: "yD9N7F_xr_s", type: "官方 MV", note: "節奏感與抒情線條明確，貼合當代華語流行 R&B 製作取向。" },
+              { label: "ØZI〈Diamond 鑽石〉（2018）", vid: "6r7iCEW1ngU", type: "Topic 純音檔", note: "重拍低音與自信態度鮮明，展現台灣新世代男聲的製作企圖。" },
+              { label: "Bryson Tiller〈Don't〉（2015，西洋）", vid: "d7cVLE4SaN0", type: "官方 MV", note: "Trap-Soul 早期定型之作，低沉節拍與柔滑旋律對位精準。" },
+              { label: "SZA〈The Weekend〉（2017，西洋）", vid: "cMD63TwzB1o", type: "官方 MV", note: "敘事視角大膽，在慵懶律動中保有細膩的心理張力。" }
+            ]
+          },
+          {
+            code: "3-5",
+            title: "3-5. Lo-Fi / Chill R&B（低傳真／弛放節奏藍調，2020 年代）",
+            summary: "高度適配串流演算法「情境歌單（如深夜、讀書、微醺）」的當代產物。刻意降低編曲侵略性與人聲壓迫感，以溫暖柔和的電吉他、類比合成器與緩慢節拍營造不費力的「氛圍感（Vibe）」，讓音樂成為陪伴現代人日常生活的背景聲響。",
+            songs: [
+              { label: "壞特 ?te〈Cazzo〉（2019）", vid: "CM-6FJlYHI4", type: "官方歌詞版", note: "復古搖擺與 Lo-Fi 嘻哈混搭，菸酒嗓質感辨識度極高。" },
+              { label: "LINION〈99〉（2020）", vid: "vdCgwb9NUE4", type: "Topic 純音檔", note: "貝斯與吉他線條鬆弛，適合深夜耳機聆聽的台灣獨立 R&B 作品。" },
+              { label: "雷擎〈心肝寶貝〉（2021）", vid: "IN1Jwa-46dg", type: "單曲參考", note: "生活化詞曲與溫暖律動，呈現台式 Chill Out 的親切感。" },
+              { label: "鶴 The Crane〈不介意〉（2022）", vid: "9fmGhdlf4fs", type: "官方影音", note: "低音嗓線與克制編曲營造私密氛圍，是近年代表曲之一。" },
+              { label: "Karencici〈99% Angel〉（2021）", vid: "", type: "待補直連", note: "節奏與聲線俐落，展現華語新生代在都會 R&B 舞曲的掌握度。" },
+              { label: "Daniel Caesar feat. H.E.R.〈Best Part〉（2017，西洋）", vid: "hKgl5-lkT8U", type: "官方視覺版", note: "雙人對唱與極簡和聲營造高親密感，串流長尾效應顯著。" },
+              { label: "Summer Walker〈Girls Need Love〉（2018，西洋）", vid: "1l8vIAvAerE", type: "官方 MV", note: "直白女性視角搭配低壓節拍，成為當代 R&B 歌單常客。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "4",
+        color: "#f67280",
+        name: "4. Rock（搖滾）",
+        overview: "搖滾樂在近 30 年經歷了從「主流霸主退位」到「分眾深化與世代復興」的劇烈轉折。1990 年代末至 2000 年代中期，新金屬、流行龐克與車庫搖滾曾是吉他音樂最後一次大規模攻佔歐美單曲榜；2010 年代後，搖滾在歐美主流榜單明顯式微，卻在音樂節與獨立圈展現驚人韌性。有趣的是，華語（尤其是台灣）樂壇走了截然不同的反方向：在傳統唱片公司與偶像工業萎縮後，獨立樂團反而憑藉真實的世代共鳴與現場魅力，在 2010 年代中期全面接管了年輕聽眾的市場。",
+        subs: [
+          {
+            code: "4-1",
+            title: "4-1. Nu-Metal / Post-Grunge（新金屬 / 後油漬搖滾，1990 年代末–2000 年代初）",
+            summary: "千禧年前後最具商業爆發力的重型搖滾。Nu-Metal 打破曲風壁壘，將降調失真吉他、嘶吼唱腔與嘻哈饒舌、DJ 刷碟結合，精準宣洩青少年憤怒與壓抑；華語市場則多吸收其爆發力與重吉他音色，轉化為高音硬式搖滾或派對舞曲變體。",
+            songs: [
+              { label: "杜德偉〈脫掉〉（2004）", vid: "TdgKbW2ectY", type: "Topic 純音檔", note: "以舞曲與重拍派對能量改寫華語舞台表演尺度，屬跨界話題作。" },
+              { label: "信樂團〈死了都要愛〉（2002）", vid: "p-ehKBc9p9k", type: "官方 MV", note: "極端高音與硬式搖滾編曲，在 2000 年代初華語樂壇具強烈宣洩功能。" },
+              { label: "伍佰 & China Blue〈浪人情歌〉（1994）", vid: "OPkqtboFFYI", type: "官方 MV", note: "吉他 Riff 簡潔有力，浪人意象與現場張力歷久不衰。" },
+              { label: "Linkin Park〈In the End〉（2000，西洋）", vid: "eVTXPUF4Oz4", type: "官方 HD MV", note: "鋼琴動機、饒舌與 Nu-Metal 嘶吼完美折衷，跨世代傳唱度極高。" },
+              { label: "Limp Bizkit〈Break Stuff〉（1999，西洋）", vid: "ZpUYjpKg9KY", type: "官方 MV", note: "千禧年前後 Rap-Metal 暴力的代表作，現場破壞力極強。" }
+            ]
+          },
+          {
+            code: "4-2",
+            title: "4-2. Pop-Punk / Emo Rock（流行龐克 / 情緒搖滾，2000 年代）",
+            summary: "以高速明快的吉他強力五和弦、洗腦流行副歌與直白青春歌詞為特徵。歐美強調滑板次文化與青少年焦慮；台灣則在五月天等樂團帶領下，將龐克能量轉化為熱血勵志、校園友情與在地生活敘事，成功將樂團文化推向萬人體育場規格。",
+            songs: [
+              { label: "五月天〈志明與春嬌〉（1999）", vid: "5VUUGZ1-nlY", type: "官方 MV", note: "台語敘事與龐克節奏結合，確立華語樂團寫實青春的起點。" },
+              { label: "五月天〈離開地球表面〉（2007）", vid: "P7D3IcNZdUE", type: "官方 MV", note: "高速推進與萬人跳動設計，是大型場館安可曲的標準配備。" },
+              { label: "八三夭〈東區東區〉（2012）", vid: "qVKLNfbpCZ0", type: "官方 MV", note: "搖滾樂團吸收舞曲大鼓與夜店語彙，KTV 傳唱度極高。" },
+              { label: "張震嶽〈自由〉（1998）", vid: "_dsyAjwf620", type: "官方 MV", note: "原音與搖滾態度並存，以直白口吻承載 90 年代末華語叛逆感。" },
+              { label: "滅火器〈晚安台灣〉（2009）", vid: "MaJYdrJP3uw", type: "官方影音", note: "龐克基底轉化為集體凝視與祝願，具鮮明台灣社會記憶。" },
+              { label: "Blink-182〈All the Small Things〉（1999，西洋）", vid: "G6TxoU_RjjQ", type: "官方影音", note: "三和弦與幽默 MV 定義千禧年流行龐克黃金模板。" },
+              { label: "Avril Lavigne〈Sk8er Boi〉（2002，西洋）", vid: "TIy3n2b7V9k", type: "官方 MV", note: "明快吉他與敘事 Hook 讓女性龐克搖滾走進全球主流。" }
+            ]
+          },
+          {
+            code: "4-3",
+            title: "4-3. Garage Rock / Post-Punk Revival（車庫搖滾 / 後龐克復興，2000 年代中）",
+            summary: "反抗千禧年過度精緻商業製作的「復古粗糙派」。以乾脆俐落的吉他互飆、突出且具律動感的貝斯線條與近乎 Live 同步錄音的毛邊質感為核心，不僅拯救了 2000 年代的英美獨立搖滾，也深刻啟發了台灣地下龐克與獨立樂團的創作美學。",
+            songs: [
+              { label: "透明雜誌〈我們的靈魂樂〉（2010）", vid: "GE9SLRavqUU", type: "現場參考", note: "短促爆發與 DIY 態度，是台灣獨立龐克世代的重要養分。" },
+              { label: "傷心欲絕〈持續三年的暈眩〉（原註持續三年的夢）", vid: "PXG-_9XaIVM", type: "Topic 純音檔", note: "失真吉他與潰堤式獨白，展現台灣獨立搖滾的文學與情緒重量。" },
+              { label: "伍佰 & China Blue〈你是我的花朵〉（2006）", vid: "FXg4LXsg14s", type: "官方 MV", note: "車庫式推進與台客舞步結合，把搖滾現場變成集體派對。" },
+              { label: "The Strokes〈Last Nite〉（2001，西洋）", vid: "TOypSnKFHrE", type: "官方 HD MV", note: "乾脆吉他與冷調唱腔點燃 2000 年代初車庫搖滾復興。" },
+              { label: "Arctic Monkeys〈Do I Wanna Know?〉（2013，西洋）", vid: "pqrUQrAcfo4", type: "Topic 純音檔", note: "沉重 Riff 與律動感兼具，成功把獨立樂團推向主流串流頂端。" }
+            ]
+          },
+          {
+            code: "4-4",
+            title: "4-4. Arena Rock / Indie Rock（場館搖滾 / 獨立搖滾，2010 年代）",
+            summary: "歐美以宏大空間感、史詩弦樂與重擊鼓組打造適合音樂節萬人大合唱的場館搖滾；台灣則在同一時期爆發以「草東沒有派對」為首的獨立搖滾浪潮，結合後龐克動態落差與厭世自嘲的世代宣言，徹底改寫了華語主流審美與金曲獎版圖。",
+            songs: [
+              { label: "草東沒有派對〈大風吹〉（2016）", vid: "HqmpIQ9l-uA", type: "官方 MV", note: "動態落差與世代自嘲精準，改寫 2010 年代中後期華語樂團美學。" },
+              { label: "草東沒有派對〈山海〉（2016）", vid: "HrqyWLjmZq4", type: "現場參考", note: "副歌集體宣洩力道驚人，是台灣音樂祭最具代表性的大合唱曲。" },
+              { label: "老王樂隊〈我還年輕 我還年輕〉（2017）", vid: "oCQnAxrkTUc", type: "官方 MV", note: "民謠基底與樂團編制交錯，以黑色幽默捕捉升學與就業焦慮。" },
+              { label: "茄子蛋〈浪子回頭〉（2017）", vid: "x3bDhtuC5yk", type: "官方 MV", note: "台語藍調搖滾與 MV 敘事雙雙破圈，帶動新一波台語樂團熱潮。" },
+              { label: "告五人〈披星戴月的想你〉（2018）", vid: "VpwAq7hiij0", type: "官方 MV", note: "雙主唱層次與旋律記憶點強，順利從獨立圈跨入主流市場。" },
+              { label: "Coldplay〈Viva la Vida〉（2008，西洋）", vid: "dvgZkm1xWPE", type: "官方 MV", note: "弦樂與行進鼓組營造史詩感，是場館搖滾跨界流行的代表。" },
+              { label: "Imagine Dragons〈Believer〉（2017，西洋）", vid: "7wtfhZwyrcc", type: "官方 MV", note: "打擊樂驅動與高張力副歌，高度適配體育賽事與全球串流。" }
+            ]
+          },
+          {
+            code: "4-5",
+            title: "4-5. Pop-Punk Revival / Shoegaze Revival（龐克與自賞搖滾復興，2020 年代）",
+            summary: "2020 年代搖滾樂透過短影音演算法迎來雙線復古潮：一邊是 Z 世代歌手重新擁抱千禧年流行龐克的爽快宣洩；另一邊則是 90 年代迷離厚重的 Shoegaze（自賞搖滾）吉他音牆與後搖滾張力翻紅，台灣樂團更將其與台語、都會浪漫美學深度融合。",
+            songs: [
+              { label: "拍謝少年〈歹勢中年〉（2021）", vid: "WzedDxXnPCs", type: "官方 MV", note: "台語龐克與中年自嘲結合，在剛猛節奏中保有幽默與溫度。" },
+              { label: "康士坦的變化球〈美好的事可不可以發生在我身上〉（2019）", vid: "n7xF4UYrkq8", type: "官方 MV", note: "後搖滾張力與現實無力感交織，現場感染力極強。" },
+              { label: "溫蒂漫步〈我想和你一起〉（2020）", vid: "ltFNlTWDgU8", type: "官方 MV", note: "夢幻吉他與浪漫氛圍討喜，是台灣 Dream Pop 與 Shoegaze 支線代表。" },
+              { label: "甜約翰〈留給你的我從未〉（2017）", vid: "Q0Nn4TUXH5Y", type: "官方 MV", note: "細膩和聲與 Indie Rock 編曲平衡，都會感強烈。" },
+              { label: "Olivia Rodrigo〈good 4 u〉（2021，西洋）", vid: "o6Tf-xcVB_o", type: "官方歌詞版", note: "精準復刻 2000 年代 Pop-Punk 爆發力，成功帶動 Z 世代搖滾回潮。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "5",
+        color: "#4fd1c5",
+        name: "5. Electronic / Dance（電子 / 舞曲）",
+        overview: "電子舞曲在近 30 年完成了從「地下夜店次文化」到「全球主流音樂製作底層邏輯」的華麗轉身。1990 年代末歐陸舞曲與傳思點燃舞廳狂熱；2010 年代初 Big Room EDM 更將 DJ 推上如搖滾巨星般的萬人音樂節主舞台，讓「Build-up（鋪陳）＋Drop（重拍釋放）」成為一代人的集體聽覺反射。當過度炸裂的電音引發審美疲勞後，2010 年代後期開始走向降速、柔和與復古——從熱帶浩室、80 年代合成器浪潮到近年復興的英倫車庫碎拍，電子音色已全面滲透進所有主流流行樂之中。",
+        subs: [
+          {
+            code: "5-1",
+            title: "5-1. Eurodance / Trance（歐陸舞曲 / 傳思，1990 年代末–2000 年代初）",
+            summary: "以高速四四拍（BPM 常達 130 以上）、極具記憶點的合成器主旋律與迷幻層次感為特徵，主宰了千禧年前後的亞洲與歐洲舞廳。這股風潮經由日韓舞曲轉譯進入華語市場，催生出鄭秀文與謝金燕等極具台港在地特色的經典電音舞曲。",
+            songs: [
+              { label: "鄭秀文〈眉飛色舞〉（2000）", vid: "nf0Ljc1lVQs", type: "官方 MV", note: "高速舞曲節拍與時尚視覺結合，是港台千禧電音舞曲經典。" },
+              { label: "謝金燕〈練舞功〉（2005）", vid: "EBBw4fBZRTg", type: "官方 MV", note: "洗腦合成器與台語節奏感鮮明，奠定電音唱跳路線。" },
+              { label: "王菲〈開到荼蘼〉（1999）", vid: "8rnnsxbKBNw", type: "官方 MV", note: "冷靜人聲與電子迷幻編曲對照，展現華語流行中少見的實驗高度。" },
+              { label: "Daft Punk〈One More Time〉（2000，西洋）", vid: "FGBhQbmPwH8", type: "官方 MV", note: "取樣與濾鏡運用教科書，把 French House 推向全球主流。" },
+              { label: "Tiësto〈Adagio for Strings〉（2005，西洋）", vid: "2EaE0_gQLw0", type: "官方 MV", note: "古典弦樂改編為 Trance 國歌，展現電子音樂的劇場張力。" }
+            ]
+          },
+          {
+            code: "5-2",
+            title: "5-2. Big Room EDM（大型音樂節電音，2010 年代初）",
+            summary: "專為萬人戶外音樂節打造的感官轟炸美學。結構高度公式化：透過不斷升高的鼓點與合成器拉滿張力（Build-up），接著以極簡卻震耳欲聾的低音重拍（Drop）引爆全場跳動。華語天后如蔡依林、張惠妹也在此時期全面引進歐美電音團隊打造前衛舞曲。",
+            songs: [
+              { label: "蔡依林〈Play我呸〉（2014）", vid: "83AGVRW10o8", type: "官方歌詞 MV", note: "前衛製作搭配高概念 MV 諷刺文化現象，是華語舞曲企劃高峰之一。" },
+              { label: "謝金燕〈姐姐〉（2013）", vid: "mTSuiGubCHE", type: "官方 MV", note: "EDM 重拍與本土迷因共振，跨年與夜店雙棲神曲。" },
+              { label: "張惠妹〈跳進來〉（2014）", vid: "zuK_ANJIoTg", type: "官方 MV", note: "重低音與女聲爆發力直接，專為派對與演唱會氣氛打造。" },
+              { label: "Avicii〈Wake Me Up〉（2013，西洋）", vid: "IcrbM1l_BoI", type: "官方 MV", note: "民謠吉他與 Big Room Drop 混搭，改寫 2010 年代 EDM 曲式。" },
+              { label: "Calvin Harris〈Summer〉（2014，西洋）", vid: "ebXbLfLACGM", type: "官方 MV", note: "陽光合成器與簡潔結構，夏日音樂節標準配備。" }
+            ]
+          },
+          {
+            code: "5-3",
+            title: "5-3. Tropical House / Future Bass（熱帶浩室 / 未來貝斯，2010 年代中後期）",
+            summary: "對重型 EDM 審美疲勞後的降速與軟化轉型。Tropical House 導入馬林巴琴、鋼鼓與陽光海島氛圍；Future Bass 則以誇張起伏的合成器切音（Sidechain）與切分人聲切片營造夢幻張力。兩者都極度適合串流日常播放，也催生出華語療癒系電子流行。",
+            songs: [
+              { label: "蔡依林〈怪美的〉（2018）", vid: "EOoxwx3Fzdk", type: "官方歌詞 MV", note: "多層次音色拼貼與節奏切換大膽，在實驗電子與流行 Hook 間取得平衡。" },
+              { label: "原子邦妮〈被你遺忘的森林〉（2017）", vid: "smgzP8qNXTo", type: "官方 MV", note: "電子氛圍與抒情旋律交融，建立台灣療癒系電音辨識度。" },
+              { label: "吳青峰〈起風了〉（2019）", vid: "zsazLW9apys", type: "主題曲影音", note: "翻唱改編放大戲劇情緒，兼顧抒情敘事與現代編曲層次。" },
+              { label: "Kygo〈Firestone〉（2014，西洋）", vid: "9Sc-ir2UwGU", type: "官方 MV", note: "Tropical House 代表作，以輕盈和弦降低電音壓迫感。" },
+              { label: "The Chainsmokers〈Closer〉（2016，西洋）", vid: "0zGcUoRlhmw", type: "官方 MV", note: "極簡 Drop 與雙人敘事精準踩中串流口味，長霸榜單。" }
+            ]
+          },
+          {
+            code: "5-4",
+            title: "5-4. Synthwave / Disco Revival（合成器浪潮 / 迪斯可復興，2020 年代初）",
+            summary: "結合 80 年代冷冽科幻合成器脈衝（Synthwave）、門控殘響鼓聲與日本泡沫時期都會放克（City Pop / Disco）的當代復古浪潮。它並非純粹仿古，而是用現代飽滿低頻重新包裝懷舊霓虹美學，在疫情前後成為全球與華語樂壇最具統治力的視覺與聽覺風格。",
+            songs: [
+              { label: "落日飛車〈Burgundy Red〉（2018）", vid: "QBC72S6lL64", type: "Topic 純音檔", note: "迷幻合成器與浪漫編曲，替台灣獨立樂團打開日韓與歐美巡演版圖。" },
+              { label: "魏如萱〈Ophelia〉（2019）", vid: "9WiHNige6Ds", type: "Topic 純音檔", note: "戲劇張力與電子質感並存，展現她跨曲風的詮釋彈性。" },
+              { label: "宇宙人〈藍色的你〉（2022）", vid: "nL_VoX0ZR0E", type: "官方 MV", note: "復古律動與海岸意象結合，是樂團轉向 Synth 與 Funk 流行的亮眼單曲。" },
+              { label: "9m88〈Aim High〉（2019）", vid: "dimqEPg0NpE", type: "官方 MV", note: "韓系製作人操刀的現代復古節拍，自信與鬆弛感兼具。" },
+              { label: "The Weeknd〈Blinding Lights〉（2019，西洋）", vid: "4NRXx6U8ABQ", type: "官方 MV", note: "80 年代 Synthwave 脈衝與現代混音結晶，定義疫情前後流行聲景。" }
+            ]
+          },
+          {
+            code: "5-5",
+            title: "5-5. UK Garage / House Revival（英倫車庫舞曲 / 浩室復興，2020 年代中）",
+            summary: "源自 90 年代英國地下俱樂部的切分碎拍（2-Step）與經典浩室節奏在近年強勢回潮。它比傳統 EDM 更輕盈跳躍、不顯笨重，極度適合搭配細膩人聲與短影音節奏，不僅主導歐美電子與流行大碟，更透過 NewJeans 等韓團全面席捲亞洲聽覺。",
+            songs: [
+              { label: "9m88〈平庸之上〉（2019）", vid: "cXeyWYWFY6g", type: "官方影音", note: "律動感與都會自省並重，展現台灣創作人在節奏實驗上的成熟度。" },
+              { label: "鶴 The Crane〈Princess〉（2022）", vid: "9CvgcRFV6EU", type: "Topic 純音檔", note: "低頻與迷離節奏營造距離感，延續其另類流行美學。" },
+              { label: "NewJeans〈Super Shy〉（2023，韓國）", vid: "ArmDp-zijuc", type: "官方 MV", note: "UK Garage 碎拍與輕快人聲高度契合，引領 2020 年代中 K-Pop 聽感轉向。" },
+              { label: "Fred again..〈Delilah (pull me out of this)〉（2022，西洋）", vid: "Cl6Rz1Uvi2M", type: "官方影音", note: "取樣與現場情緒剪輯緊密，是當代電子現場敘事代表。" },
+              { label: "Beyoncé〈Break My Soul〉（2022，西洋）", vid: "iz1rIp1-b-Y", type: "官方視覺版", note: "致敬 House 歷史與解放主題，把俱樂部律動帶回主流榜首。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "6",
+        color: "#a3e635",
+        name: "6. Folk / Country（民謠 / 鄉村）",
+        overview: "民謠與鄉村在近 30 年始終扮演「對抗過度工業化與數位修音」的真實感錨點。這類音樂以木吉他、原聲樂器與「說故事（敘事）」為核心，歌詞的文學性與生活畫面感往往重於編曲華麗度。在歐美，它從 2000 年代的創作歌手一路演化出音樂節公路民謠，並在 2020 年代迎來粗獷鄉村樂的驚人反攻；華語圈雖缺乏美國鄉村樂的地域文化土壤，卻在 2000 年代透過陳綺貞、蘇打綠到中國城市民謠，發展出極具影響力的「文青木吉他與室內弦樂民謠」脈絡。",
+        subs: [
+          {
+            code: "6-1",
+            title: "6-1. Acoustic Pop / Singer-Songwriter（木吉他流行 / 創作歌手，2000 年代）",
+            summary: "回歸「一把吉他、一副嗓音」的極簡編制，將重心完全放回詞曲創作與個人氣質。這股風潮在 2000 年代華語樂壇直接催生了「文青美學」，讓非典型高音唱將的獨立創作歌手得以打破主流唱片規則，以細膩日常感建立高度忠誠的聽眾群。",
+            songs: [
+              { label: "陳綺貞〈旅行的意義〉（2004）", vid: "0ZUo_HhB564", type: "官方 MV", note: "木吉他循環與冷靜提問，成為華語文青民謠最具代表性的符號。" },
+              { label: "陳綺貞〈還是會寂寞〉（2000）", vid: "ZsiN2YVrdmA", type: "官方 MV", note: "原音編制襯托克制傷感，確立獨立創作女聲的市場地位。" },
+              { label: "張懸〈寶貝〉（2006）", vid: "TsriGIW30po", type: "卡拉參考", note: "清唱與木吉他極度質樸，以直白陪伴感跨越世代。" },
+              { label: "蔡健雅〈Beautiful Love〉（2006）", vid: "PdtqA5xxDho", type: "官方 MV", note: "原音溫度與流行旋律兼顧，展現創作歌手的抒情耐聽度。" },
+              { label: "盧廣仲〈早安，晨之美！〉（2007）", vid: "jAlWCr5cIjE", type: "官方 MV", note: "早餐店日常與跳躍節奏，打破台灣民謠只能憂鬱的刻板印象。" },
+              { label: "Jason Mraz〈I'm Yours〉（2008，西洋）", vid: "EkHTsc9PU2A", type: "官方 MV", note: "輕快原音與雷鬼律動交織，全球 Acoustic Pop 經典。" },
+              { label: "愛繆 Aimyon〈マリーゴールド (Marigold)〉（2018，日本）", vid: "0xSiBpUdW4E", type: "官方 MV", note: "木吉他彈唱與懷舊旋律高度純粹，J-Pop 創作代表。" }
+            ]
+          },
+          {
+            code: "6-2",
+            title: "6-2. Chamber Folk / Urban Folk（室內民謠 / 城市民謠，2000 年代末–2010 年代）",
+            summary: "相較於粗獷的草根民謠，室內與城市民謠在木吉他基底上加入弦樂四重奏、鋼琴或傳統戲曲元素，編曲精緻且具戲劇層次。在華語圈，它完美承載了都市人的漂泊感、青春傷逝與中年回望，成為橫跨兩岸最具文學厚度的流行分支。",
+            songs: [
+              { label: "蘇打綠〈小情歌〉（2006）", vid: "in8NNzwFa-s", type: "官方 MV", note: "古典樂器與樂團編制融合，在獨立氣質與大眾傳唱間取得罕見平衡。" },
+              { label: "蘇打綠〈無與倫比的美麗〉（2007）", vid: "NA4otP-v6iI", type: "官方 MV", note: "弦樂鋪陳出宏大溫柔，是華語室內民謠的代表作。" },
+              { label: "徐佳瑩〈身騎白馬〉（2009）", vid: "VzXOT26_Da8", type: "官方 MV", note: "傳統戲曲唱段融入現代創作，兼具辨識度與敘事巧思。" },
+              { label: "趙雷〈成都〉（2016）", vid: "EPyFeQcDSUY", type: "官方 MV", note: "城市地景與民謠吉他直擊人心，帶動中國城市民謠熱潮。" },
+              { label: "李宗盛〈山丘〉（2013）", vid: "rVEMTxg_LrU", type: "官方 MV", note: "以年輪與閱歷撐起長篇敘事，是華語民謠與生命書寫的重量級作品。" },
+              { label: "Damien Rice〈The Blower's Daughter〉（2001，西洋）", vid: "5YXVMCHG-Nk", type: "官方 MV", note: "大提琴與低語人聲營造脆弱張力，影視搭配極具記憶點。" },
+              { label: "Bon Iver〈Skinny Love〉（2007，西洋）", vid: "95FyXUHv8hk", type: "Topic 純音檔", note: "孤絕木吉他與假音撕裂感，重塑當代獨立民謠質感。" }
+            ]
+          },
+          {
+            code: "6-3",
+            title: "6-3. Stomp-Clap Folk / Indie Folk Rock（跺腳拍手民謠 / 公路民謠，2010 年代初）",
+            summary: "2010 年代初席捲歐美音樂節的現象級曲風。以班鳩琴、低音大鼓、手鼓與多人齊喊「Hey!」的粗獷合聲為標誌，營造出營火晚會與公路旅行的集體熱血感。由於缺乏對應的西方鄉村樂器與營火文化，華語主流幾乎缺席此分支，此處保留純西洋代表。",
+            songs: [
+              { label: "Mumford & Sons〈Little Lion Man〉（2009，西洋）", vid: "WbezzXzWD6Y", type: "Topic 純音檔", note: "班鳩琴與爆發副歌引爆音樂節熱潮，民謠搖滾復興起點。" },
+              { label: "The Lumineers〈Ho Hey〉（2012，西洋）", vid: "zvCBSSwgtg4", type: "官方 MV", note: "拍手節奏與直白副歌極具感染力，公路民謠代表。" },
+              { label: "Of Monsters and Men〈Little Talks〉（2011，西洋）", vid: "ghb6eDopW8I", type: "官方 MV", note: "男女對唱與童話意象，展現北歐 Indie Folk 的戲劇感。" },
+              { label: "Vance Joy〈Riptide〉（2013，西洋）", vid: "uJ_1HMAGb4k", type: "官方 MV", note: "烏克麗麗與輕快 Hook 構成高傳唱度單曲，串流長尾表現亮眼。" },
+              { label: "Phillip Phillips〈Home〉（2012，西洋）", vid: "HoRkntoHkIE", type: "官方 MV", note: "原音吉他與體育賽事／影視氣質契合，美式民謠流行代表。" }
+            ]
+          },
+          {
+            code: "6-4",
+            title: "6-4. Bro-Country / Country-Pop（流行鄉村，2010 年代中後期）",
+            summary: "美國納什維爾唱片工業為搶攻年輕市場，將傳統鄉村敘事與流行副歌、甚至嘻哈節拍結合的商業變體，由早期 Taylor Swift 推向全球高峰。華語樂壇無正統鄉村土壤，僅能以節奏明快、具高度大眾傳唱度的木吉他流行敘事曲作為近似對照。",
+            songs: [
+              { label: "理想混蛋〈不是因為天氣晴朗才愛你〉（2020）", vid: "Fh1yD5pVhMc", type: "Topic 純音檔", note: "明亮吉他與陪伴式歌詞，在華語樂壇屬近似輕快敘事對照。" },
+              { label: "韋禮安〈女孩〉（2015）", vid: "ZPALMaXLfIw", type: "官方 MV", note: "旋律流暢且具世代共鳴，把原音創作推向主流情歌榜單。" },
+              { label: "周興哲〈你好不好？〉（2016）", vid: "wSBXfzgqHtE", type: "官方 MV", note: "鋼琴與敘事副歌高度貼合戲劇情緒，新生代華語抒情指標。" },
+              { label: "Taylor Swift〈Love Story〉（2008，西洋）", vid: "8xg3vE8Ie_E", type: "官方 MV", note: "鄉村樂器與流行敘事無縫接軌，奠定她跨界流行天后的起點。" },
+              { label: "Florida Georgia Line〈Cruise〉（2012，西洋）", vid: "8PvebsWcpto", type: "官方 MV", note: "Bro-Country 商業化高峰，節奏與公路派對感明確。" }
+            ]
+          },
+          {
+            code: "6-5",
+            title: "6-5. Modern Country / Folk-Revival（當代粗獷鄉村／民謠復興，2020 年代）",
+            summary: "近年歐美樂壇最驚人的商業逆襲。聽眾厭倦了過度修飾的流行舞曲，轉而擁抱未經雕琢的沙啞嗓音、真實生活困境與跨界鄉村實驗（如 Beyoncé 進軍鄉村榜）。華語圈則呼應這股回歸土地與真實感的浪潮，發展出更具母語深度與質樸溫度的當代民謠。",
+            songs: [
+              { label: "鄭宜農〈玉仔的心〉（2019）", vid: "tbOrmOWDYRk", type: "官方 MV", note: "母語書寫與質樸編曲交織，在溫柔中帶有堅定重量。" },
+              { label: "房東的貓〈雲煙成雨〉（2018）", vid: "EDqAtuJfDMk", type: "影音參考", note: "雙人木吉他與清澈聲線，以影像與動畫加持擴散度。" },
+              { label: "Zach Bryan〈Something in the Orange〉（2022，西洋）", vid: "lA8F9sIhGdg", type: "官方 MV", note: "低保真錄音與粗獷鄉村敘事，代表 2020 年代美國根源回潮。" },
+              { label: "Noah Kahan〈Stick Season〉（2022，西洋）", vid: "JKrDdsgXuso", type: "官方 MV", note: "地方季節感與焦慮書寫結合，讓當代 Folk-Revival 走向全球。" },
+              { label: "Beyoncé〈Texas Hold 'Em〉（2024，西洋）", vid: "238Z4YaAr1g", type: "官方視覺版", note: "以主流巨星視角切入鄉村曲風，具文化跨界與榜單象徵意義。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "7",
+        color: "#f9c74f",
+        name: "7. Global / Regional Pop（區域流行與跨國曲風）",
+        overview: "過去 30 年全球音樂產業最根本的結構劇變，是「英美英語流行樂」失去了絕對壟斷權。拜 YouTube、Spotify 與 TikTok 打破國界與語言藩籬所賜，非英語系的區域音樂不再只是邊緣的「世界音樂」，而是憑藉獨特的打擊樂律動、高度工業化的視覺編舞與龐大跨國社群，直接登頂全球排行榜。從千禧年前後稱霸亞洲的日本 J-Pop，到近 15 年橫掃全球的韓流 K-Pop、拉丁雷鬼動（Reggaeton）與非洲節拍（Afrobeats），它們不僅自成體系，更反向重塑了歐美主流流行樂的製作方向。",
+        subs: [
+          {
+            code: "7-1",
+            title: "7-1. J-Pop / Visual Kei（日本流行 / 視覺系，1990 年代末–2000 年代初）",
+            summary: "在韓流崛起前，日本是全亞洲流行音樂的絕對技術與美學中心。無論是小室哲哉的高速電子舞曲、宇多田光精緻的日系 R&B，或是視覺系樂團華麗的搖滾編曲，都曾作為「西洋曲風進入華語圈的關鍵中繼站」，深刻影響了整個千禧世代的華語流行樂。",
+            songs: [
+              { label: "宇多田光〈First Love〉（1999）", vid: "o1sUaVJUeB0", type: "官方 MV", note: "旋律與人聲質感雙雙封神，是 90 年代末 J-Pop 巔峰代表。" },
+              { label: "濱崎步〈M〉（2000）", vid: "03y-KyezDS4", type: "官方 MV", note: "戲劇化抒情與強烈個人詞作，象徵千禧年日本流行天后美學。" },
+              { label: "安室奈美惠〈Can You Celebrate?〉（1997）", vid: "4npYr0Zc4Nw", type: "2003 現場參考", note: "小室哲哉製作體系下的國民婚禮曲，時代印記鮮明。" },
+              { label: "X Japan〈Forever Love〉（1996）", vid: "olaOoD8O1l4", type: "官方 MV", note: "視覺系樂團的抒情史詩，在華語與東亞樂迷間具高度地位。" },
+              { label: "Mr.Children〈Tomorrow never knows〉（1994）", vid: "Nxwt_s1lM04", type: "官方 MV", note: "樂團編曲與疾走感兼具，展現日本主流樂團的敘事深度。" }
+            ]
+          },
+          {
+            code: "7-2",
+            title: "7-2. 2nd Gen K-Pop（二代韓流電子舞曲，2000 年代末–2010 年代初）",
+            summary: "韓國娛樂工業正式確立「Hook Song（洗腦重複副歌）」與刀群舞公式的黃金時期。藉由高頻率重複的簡短英文副歌、極具記憶點的招牌手勢舞，搭配早期 YouTube 病毒式傳播，成功打破語言隔閡，讓韓流從東亞市場一路引爆至全球現象。",
+            songs: [
+              { label: "Super Junior〈Sorry, Sorry〉（2009）", vid: "x6QA3m58DQw", type: "官方 MV", note: "重複 Hook 與整齊舞步定型，是二代韓流席捲亞洲的代表作。" },
+              { label: "少女時代〈Gee〉（2009）", vid: "U7mPqycQ0tQ", type: "官方 MV", note: "高彩度視覺與洗腦副歌，確立女團流行模板。" },
+              { label: "BIGBANG〈Haru Haru〉（2008）", vid: "MzCbEdtNbJ0", type: "官方 MV", note: "抒情與嘻哈節奏交錯，展現男團在創作與概念上的突破。" },
+              { label: "2NE1〈I Am the Best〉（2011）", vid: "j7_lSP8Vc3o", type: "官方 MV", note: "電子重拍與強悍態度，拓寬二代女團的風格光譜。" },
+              { label: "PSY〈Gangnam Style〉（2012）", vid: "9bZkp7q19f0", type: "官方 MV", note: "以喜劇反諷與騎馬舞打破語言門檻，是 YouTube 時代早期全球現象。" }
+            ]
+          },
+          {
+            code: "7-3",
+            title: "7-3. Reggaeton / Latin Trap（雷鬼動 / 拉丁陷阱，2010 年代中後期）",
+            summary: "結合牙買加舞廳標誌性的「Dembow」切分節奏、西班牙語饒舌與拉丁熱情旋律。自 2017 年〈Despacito〉創下串流神話後，拉丁音樂已成為全球播放量最具統治力的舞曲類型，並讓 Bad Bunny 等全西語歌手長期霸佔全球年度冠軍。華語圈偶有借鑑其古巴或拉丁節奏。",
+            songs: [
+              { label: "Luis Fonsi & Daddy Yankee〈Despacito〉（2017）", vid: "kJQP7kiw5Fk", type: "官方 MV", note: "Dembow 節奏與拉丁旋律全球化高峰，改寫串流播放紀錄。" },
+              { label: "J Balvin & Willy William〈Mi Gente〉（2017）", vid: "wnJ6LuUFpMo", type: "官方 MV", note: "俱樂部節拍與跨國混音，鞏固雷鬼動在舞池的統治力。" },
+              { label: "Bad Bunny〈Tití Me Preguntó〉（2022）", vid: "Cr8K88UcO0s", type: "官方 MV", note: "多段節奏切換與西語敘事，展現當代拉丁巨星的藝術企圖。" },
+              { label: "周杰倫〈Mojito〉（2020）", vid: "-biOGdYiF-I", type: "官方 MV", note: "借鑑古巴與拉丁管樂及微醺氛圍，是華語樂壇少見的異國舞曲嘗試。" },
+              { label: "蔡依林〈特務J〉（2007）", vid: "VhHN7cq9jH8", type: "Topic 純音檔", note: "概念化專輯與舞曲節奏結合，展現華語流行在視覺與曲風上的企圖。" }
+            ]
+          },
+          {
+            code: "7-4",
+            title: "7-4. 3rd–4th Gen K-Pop（三至四代韓流混種工業，2010 年代末–2020 年代）",
+            summary: "當代全球最精密的音樂工業產物。製作團隊直接跨國延攬歐美頂級詞曲作者，在同一首 3 分鐘歌曲內無縫拼接嘻哈、電音、R&B 與 UK Garage，並深度整合社群粉絲經濟與短影音挑戰（Challenge），徹底改寫了全球流行偶像的商業標準。",
+            songs: [
+              { label: "BTS〈Dynamite〉（2020）", vid: "e81ad5MpfQ0", type: "官方演出", note: "復古放克與英語市場策略精準對齊，推升韓流進入全球主流核心。" },
+              { label: "BLACKPINK〈DDU-DU DDU-DU〉（2018）", vid: "IHNzOHi8sJs", type: "官方 MV", note: "Trap 節拍與高辨識度 Drop，確立三代女團全球化公式。" },
+              { label: "NewJeans〈Ditto〉（2022）", vid: "pSUydWEqKwE", type: "官方 MV", note: "懷舊氛圍與低壓節拍反差強烈，以敘事 MV 樹立四代新標竿。" },
+              { label: "aespa〈Supernova〉（2024）", vid: "phuiiNCxRMg", type: "官方 MV", note: "金屬感電子音色與迷因式 Hook，展現 SM 體系當代製作水準。" },
+              { label: "IVE〈LOVE DIVE〉（2022）", vid: "Y8JFxS1HlDo", type: "官方 MV", note: "節制編曲與高記憶點副歌，證明四代團不靠過度堆疊也能登頂。" }
+            ]
+          },
+          {
+            code: "7-5",
+            title: "7-5. Afrobeats / Amapiano（非洲流行節拍 / 南非浩室，2020 年代）",
+            summary: "近五年全球成長最快的音樂勢力。Afrobeats 源自西非，融合多層次打擊樂與爵士嘻哈；Amapiano 則源自南非，以低沉圓潤、極具彈性的木質鼓（Log Drum）為招牌。兩者皆以催眠般的身體律動席捲全球舞池，成為歐美大咖爭相跨界的新核心，華語圈目前僅有零星律動借鑑。",
+            songs: [
+              { label: "Tyla〈Water〉（2023）", vid: "XoiOOiuH8iI", type: "官方 MV", note: "Amapiano 木質鼓律動與 R&B 聲線結合，帶動南非曲風全球破圈。" },
+              { label: "Burna Boy〈Last Last〉（2022）", vid: "421w1j87fEM", type: "官方 MV", note: "取樣經典並融入失戀自嘲，Afro-fusion 走向國際的代表曲。" },
+              { label: "Wizkid feat. Tems〈Essence〉（2020）", vid: "jipQpjUA_o8", type: "官方 MV", note: "溫潤律動與雙聲道留白，讓 Afrobeats 成為全球派對與日常常態。" },
+              { label: "Rema & Selena Gomez〈Calm Down〉（2022）", vid: "WcIcVapfqXw", type: "官方 MV", note: "跨洲合作放大傳唱半徑，展現非洲節拍與流行工業的適配度。" },
+              { label: "ØZI & 9m88〈B.O.〉（2018）", vid: "O3LeP3yJnac", type: "音檔參考", note: "屬華語 R&B 與 Hip-Hop 脈絡，此處作跨區律動對照，凸顯律動主導的當代趨勢。" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeCatIdx = 0;
+    let activeSubIdx = 0;
+    let viewMode = "sub";
+    let activeSongKey = "";
+
+    const navTree = document.getElementById("navTree");
+    const searchInput = document.getElementById("searchInput");
+    const detailCard = document.getElementById("detailCard");
+    const catPill = document.getElementById("catPill");
+    const catBannerTitle = document.getElementById("catBannerTitle");
+    const catOverview = document.getElementById("catOverview");
+    const backOverviewBtn = document.getElementById("backOverviewBtn");
+    const overviewSection = document.getElementById("overviewSection");
+    const subGrid = document.getElementById("subGrid");
+    const subSection = document.getElementById("subSection");
+    const subKicker = document.getElementById("subKicker");
+    const detailTitle = document.getElementById("detailTitle");
+    const subSummary = document.getElementById("subSummary");
+    const songList = document.getElementById("songList");
+    const ytFrame = document.getElementById("ytFrame");
+    const nowPlaying = document.getElementById("nowPlaying");
+    const playerReview = document.getElementById("playerReview");
+    const playerNote = document.getElementById("playerNote");
+    const playerLinks = document.getElementById("playerLinks");
+
+    function applyAccent(color) {
+      detailCard.style.setProperty("--c", color);
+      document.querySelector(".player-panel").style.setProperty("--c", color);
+    }
+
+    function renderNav(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      navTree.innerHTML = "";
+      DATA.forEach((cat, cIdx) => {
+        const matchedSubs = cat.subs
+          .map((sub, sIdx) => ({ sub, sIdx }))
+          .filter(({ sub }) => {
+            if (!q) return true;
+            const hay = (cat.name + cat.overview + sub.title + sub.summary + sub.songs.map(s => s.label + s.note).join(" ")).toLowerCase();
+            return hay.includes(q);
+          });
+        if (q && matchedSubs.length === 0) return;
+
+        const block = document.createElement("div");
+        block.className = "cat-block";
+        block.style.setProperty("--cat-c", cat.color);
+
+        const catBtn = document.createElement("button");
+        catBtn.type = "button";
+        catBtn.className = "cat-title-btn" + (cIdx === activeCatIdx && viewMode === "overview" ? " active" : "");
+        catBtn.textContent = cat.name;
+        catBtn.onclick = () => {
+          activeCatIdx = cIdx;
+          viewMode = "overview";
+          renderNav(searchInput.value);
+          renderDetail(false);
+        };
+        block.appendChild(catBtn);
+
+        matchedSubs.forEach(({ sub, sIdx }) => {
+          const sBtn = document.createElement("button");
+          sBtn.type = "button";
+          sBtn.className = "sub-link-btn" + (cIdx === activeCatIdx && viewMode === "sub" && sIdx === activeSubIdx ? " active" : "");
+          sBtn.textContent = sub.title;
+          sBtn.onclick = () => {
+            activeCatIdx = cIdx;
+            activeSubIdx = sIdx;
+            viewMode = "sub";
+            renderNav(searchInput.value);
+            renderDetail(true);
+          };
+          block.appendChild(sBtn);
+        });
+
+        navTree.appendChild(block);
+      });
+    }
+
+    function playSong(song, key) {
+      activeSongKey = key;
+      nowPlaying.textContent = `${song.label}（${song.type}）`;
+      playerReview.textContent = song.note || "暫無短評。";
+      playerLinks.innerHTML = "";
+
+      if (song.vid) {
+        ytFrame.src = `https://www.youtube-nocookie.com/embed/${song.vid}`;
+        playerNote.textContent = "已載入 YouTube 嵌入播放器；若顯示無法在外部網站播放，請點選下方「外部開啟」。";
+        const watchLink = document.createElement("a");
+        watchLink.className = "btn";
+        watchLink.href = `https://www.youtube.com/watch?v=${song.vid}`;
+        watchLink.target = "_blank";
+        watchLink.rel = "noopener noreferrer";
+        watchLink.textContent = "外部開啟";
+        playerLinks.appendChild(watchLink);
+      } else {
+        ytFrame.src = "";
+        playerNote.innerHTML = `<span class="warn-text">此曲目目前尚無已查證的直連影片 ID。</span>`;
+      }
+
+      document.querySelectorAll(".song-item").forEach(el => {
+        el.classList.toggle("playing", el.dataset.key === activeSongKey);
+      });
+    }
+
+    function renderDetail(autoPlayFirst = false) {
+      const cat = DATA[activeCatIdx];
+      applyAccent(cat.color);
+
+      catPill.textContent = `主分類 · 第 ${cat.id} 大類`;
+      catBannerTitle.textContent = cat.name;
+      catOverview.textContent = cat.overview;
+
+      if (viewMode === "overview") {
+        backOverviewBtn.textContent = "回到首個子分類";
+        backOverviewBtn.onclick = () => {
+          viewMode = "sub";
+          activeSubIdx = 0;
+          renderNav(searchInput.value);
+          renderDetail(true);
+        };
+        overviewSection.style.display = "block";
+        subSection.style.display = "none";
+
+        subGrid.innerHTML = "";
+        cat.subs.forEach((sub, sIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sub-card";
+          btn.innerHTML = `<strong>${sub.title}</strong><span>${sub.summary}</span>`;
+          btn.onclick = () => {
+            activeSubIdx = sIdx;
+            viewMode = "sub";
+            renderNav(searchInput.value);
+            renderDetail(true);
+          };
+          subGrid.appendChild(btn);
+        });
+        return;
+      }
+
+      backOverviewBtn.textContent = "看此大類總覽";
+      backOverviewBtn.onclick = () => {
+        viewMode = "overview";
+        renderNav(searchInput.value);
+        renderDetail(false);
+      };
+      overviewSection.style.display = "none";
+      subSection.style.display = "block";
+
+      const sub = cat.subs[activeSubIdx] || cat.subs[0];
+      subKicker.textContent = `子分類 · ${sub.code}`;
+      detailTitle.textContent = sub.title;
+      subSummary.textContent = sub.summary;
+
+      songList.innerHTML = "";
+      sub.songs.forEach((song, idx) => {
+        const key = `${sub.code}-${idx}`;
+        const li = document.createElement("li");
+        li.className = "song-item" + (key === activeSongKey ? " playing" : "");
+        li.dataset.key = key;
+        li.onclick = () => playSong(song, key);
+
+        const top = document.createElement("div");
+        top.className = "song-top";
+
+        const meta = document.createElement("div");
+        meta.className = "song-meta";
+        meta.innerHTML = `${song.label}<span class="song-tag">[${song.type}]</span>`;
+
+        const actions = document.createElement("div");
+        actions.className = "song-actions";
+        actions.onclick = e => e.stopPropagation();
+
+        if (song.vid) {
+          const a = document.createElement("a");
+          a.className = "btn";
+          a.href = `https://www.youtube.com/watch?v=${song.vid}`;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "外部開啟";
+          actions.appendChild(a);
+        }
+
+        top.appendChild(meta);
+        top.appendChild(actions);
+
+        const note = document.createElement("p");
+        note.className = "song-note";
+        note.textContent = song.note;
+
+        li.appendChild(top);
+        li.appendChild(note);
+        songList.appendChild(li);
+      });
+
+      if (autoPlayFirst && sub.songs.length > 0) {
+        const firstWithVid = sub.songs.find(s => s.vid) || sub.songs[0];
+        const firstIdx = sub.songs.indexOf(firstWithVid);
+        playSong(firstWithVid, `${sub.code}-${firstIdx}`);
+      }
+    }
+
+    searchInput.addEventListener("input", () => renderNav(searchInput.value));
+    renderNav();
+    renderDetail(true);
+  </script>
+</body>
+</html>
